@@ -1,85 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L1TRIANGLE - Redirection Admin</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 100%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            color: #e8e8e8;
-        }
-        .redirect-container {
-            text-align: center;
-            background: linear-gradient(135deg, rgba(20, 25, 40, 0.95) 0%, rgba(15, 20, 35, 0.95) 100%);
-            border: 2px solid rgba(255, 107, 61, 0.3);
-            border-radius: 16px;
-            padding: 60px 40px;
-            max-width: 500px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        }
-        h1 {
-            font-size: 32px;
-            color: #ff6b3d;
-            margin-bottom: 20px;
-        }
-        .spinner {
-            width: 50px;
-            height: 50px;
-            border: 4px solid rgba(255, 107, 61, 0.2);
-            border-top-color: #ff6b3d;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 30px auto;
-        }
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-        p {
-            color: rgba(255, 177, 151, 0.8);
-            font-size: 16px;
-            margin-bottom: 30px;
-        }
-        .manual-link {
-            display: inline-block;
-            padding: 12px 30px;
-            background: linear-gradient(135deg, #ff6b3d, rgba(255, 107, 61, 0.8));
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-        .manual-link:hover {
-            background: linear-gradient(135deg, #ff8a5e, #ff6b3d);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 107, 61, 0.4);
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard Admin — L1-TRIANGLE</title>
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-    <div class="redirect-container">
-        <h1>🔐 L1TRIANGLE Admin</h1>
-        <div class="spinner"></div>
-        <p>Redirection vers la page de connexion...</p>
-        <a href="admin-login-v2.html" class="manual-link">Cliquez ici si la redirection ne fonctionne pas</a>
+  <header class="main-header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo-section">
+          <img src="IMG-20251117-WA0045(1).jpg" alt="L1-TRIANGLE" class="logo-img" />
+          <span class="logo-text">L1-<span class="logo-orange">TRIANGLE</span></span>
+        </div>
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link">Retour au site</a>
+        </nav>
+        <div class="header-right">
+          <span class="nav-link active">Dashboard Admin</span>
+        </div>
+      </div>
     </div>
+  </header>
 
-    <script>
-        // Redirection automatique après 2 secondes
-        setTimeout(() => {
-            window.location.href = 'admin-login-v2.html';
-        }, 2000);
-    </script>
+  <main class="admin-page">
+    <div class="container">
+      <section class="admin-hero">
+        <p class="eyebrow">Accès restreint</p>
+        <h1 class="section-title">Panel d'administration</h1>
+        <p class="section-subtitle">Ajoutez des produits, gérez les commandes et mettez à jour le site. Code requis : <strong>L1_TRIANGLE</strong>.</p>
+      </section>
+
+      <section class="admin-card" id="admin-login">
+        <h2>Entrer le code d'accès</h2>
+        <p class="admin-desc">Saisissez le code <strong>L1_TRIANGLE</strong> pour déverrouiller le tableau de bord.</p>
+        <div class="admin-form">
+          <input type="password" id="admin-code" placeholder="Code d'accès" />
+          <button id="admin-submit" class="btn-shop-now" type="button">Déverrouiller</button>
+        </div>
+        <p class="admin-hint">Indice : code fourni par l'équipe L1-TRIANGLE.</p>
+        <p class="admin-error" id="admin-error" aria-live="polite"></p>
+      </section>
+
+      <section class="admin-card admin-hidden" id="admin-dashboard" aria-hidden="true">
+        <div class="admin-grid">
+          <div class="admin-panel">
+            <h3>Ajouter un produit</h3>
+            <p class="admin-desc">Renseignez le produit qui sera poussé via l'API (nom, catégorie, prix, badge).</p>
+            <form id="product-form" class="admin-form">
+              <input type="text" name="title" placeholder="Titre du produit" required />
+              <textarea name="desc" placeholder="Description" rows="3" required></textarea>
+              <input type="text" name="meta" placeholder="Meta (ex: En stock · Livraison 24-48h)" />
+              <input type="text" name="category" placeholder="Catégorie (ex: manettes)" required />
+              <input type="number" name="price" placeholder="Prix HTG" step="0.01" min="0" />
+              <input type="text" name="badge" placeholder="Badge (Nouveau, Top vente...)" />
+              <label class="admin-inline"><input type="checkbox" name="badgeAlt" /> Badge violet</label>
+              <input type="url" name="link" placeholder="Lien (optionnel, ex: WhatsApp)" />
+              <button type="submit" class="btn-secondary">Enregistrer (local)</button>
+            </form>
+            <p class="admin-hint">Ces données sont stockées localement pour prévisualisation. Connectez l'API pour publier.</p>
+          </div>
+
+          <div class="admin-panel">
+            <h3>Produits en brouillon</h3>
+            <div id="product-list" class="admin-list"></div>
+          </div>
+
+          <div class="admin-panel">
+            <h3>Commandes (aperçu)</h3>
+            <p class="admin-desc">Suivi des commandes via l'API (à connecter). En attendant, tableau fictif.</p>
+            <div id="order-list" class="admin-list">
+              <p class="admin-hint">Connectez l'API commandes pour afficher les vrais statuts.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/admin.js"></script>
 </body>
 </html>

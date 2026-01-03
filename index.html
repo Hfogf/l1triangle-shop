@@ -1,193 +1,420 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>L1triangle_store – Produits & Panier</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Découvrez nos produits gaming, manettes, accessoires, moniteurs, AirPods et vapes de qualité. Livraison locale à Port-au-Prince, Haïti.">
-    <meta property="og:title" content="L1triangle_store – Produits & Panier">
-    <meta property="og:description" content="Découvrez notre sélection de gaming gear, manettes, accessoires et vapes. Technologie & Lifestyle authentiques.">
-    <meta property="og:image" content="https://l1triangle-shop.onrender.com/logo.svg">
-    <meta property="og:url" content="https://l1triangle-shop.onrender.com/index.html">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="L1triangle_store – Produits & Panier">
-    <meta name="twitter:description" content="Découvrez notre sélection de gaming gear et vapes de qualité.">
-    <meta name="twitter:image" content="https://l1triangle-shop.onrender.com/logo.svg">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<header class="topbar">
-    <div class="logo-area">
-        <span class="logo-icon">▲</span>
-        <span class="logo-text">L1 TRIANGLE</span>
-    </div>
-    <nav class="nav-links">
-        <a href="start.html">Accueil</a>
-        <a href="index.html">Produits</a>
-        <a href="#contact">Contact</a>
-        <a href="admin-login-v2.html" class="admin-link-discrete" title="Administration">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-        </a>
-    </nav>
-    <button id="open-cart" class="cart-button">
-        Panier <span id="cart-count">0</span>
-    </button>
-</header>
-
-<main class="product-wrapper">
-    <div class="product-tabs">
-        <a href="#manettes" class="product-tab">Manettes</a>
-        <a href="#accessoires" class="product-tab">Accessoires</a>
-        <a href="#moniteurs" class="product-tab">Moniteurs</a>
-        <a href="#airpods" class="product-tab">AirPods</a>
-        <a href="#cables" class="product-tab">Cables & chargeurs</a>
-        <a href="#vape" class="product-tab">Vape</a>
-    </div>
-
-    <section id="manettes" class="product-section">
-        <h2>Manettes</h2>
-        <p class="product-intro">Manettes ergonomiques, sans fil ou filaires, pour PC et consoles.</p>
-        <div class="product-grid">
-            <!-- Produits chargés dynamiquement depuis l'API -->
-        </div>
-    </section>
-
-    <section id="accessoires" class="product-section">
-        <h2>Accessoires</h2>
-        <p class="product-intro">Casques, claviers, souris et autres accessoires gaming.</p>
-        <div class="product-grid">
-            <!-- Produits chargés dynamiquement depuis l'API -->
-        </div>
-    </section>
-
-    <section id="moniteurs" class="product-section">
-        <h2>Moniteurs</h2>
-        <p class="product-intro">Écrans gaming haute performance pour une expérience immersive.</p>
-        <div class="product-grid">
-            <!-- Produits chargés dynamiquement depuis l'API -->
-        </div>
-    </section>
-
-    <section id="airpods" class="product-section">
-        <h2>AirPods</h2>
-        <p class="product-intro">Écouteurs sans fil premium avec son de qualité supérieure.</p>
-        <div class="product-grid">
-            <!-- Produits chargés dynamiquement depuis l'API -->
-        </div>
-    </section>
-
-    <section id="cables" class="product-section">
-        <h2>Cables & chargeurs</h2>
-        <p class="product-intro">Câbles et chargeurs rapides pour tous vos appareils.</p>
-        <div class="product-grid">
-            <!-- Produits chargés dynamiquement depuis l'API -->
-        </div>
-    </section>
-
-    <section id="vape" class="product-section">
-        <h2>Vapes</h2>
-        <p class="product-intro">Cigarettes électroniques et accessoires vape premium.</p>
-        <div class="product-grid">
-            <!-- Produits chargés dynamiquement depuis l'API -->
-        </div>
-    </section>
-</main>
-
-<!-- PANEL PANIER -->
-<div id="cart-overlay" class="cart-overlay hidden">
-    <div class="cart-panel">
-        <div class="cart-header">
-            <h2>Panier</h2>
-            <button id="close-cart" class="cart-close">Fermer ✕</button>
-        </div>
-
-        <div id="cart-items" class="cart-items"></div>
-
-        <div class="cart-footer">
-            <div class="cart-total-line">
-                Total : <span id="cart-total">0.00</span> HTG
-            </div>
-            <div class="cart-actions">
-                <button id="cart-email" class="cart-action-btn">Email</button>
-                <button id="cart-whatsapp" class="cart-action-btn cart-action-wp">WhatsApp</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<footer class="footer">
-    <div class="footer-container">
-        <div class="footer-section">
-            <h3>▲ L1 TRIANGLE</h3>
-            <p>Gaming gear & Vape - Local delivery</p>
-            <p>Technologie & Lifestyle authentiques</p>
-        </div>
-
-        <div class="footer-section">
-            <h3>Contact</h3>
-            <div class="contact-icons">
-                <a href="mailto:l1triangle.info@gmail.com" class="contact-icon" title="Email">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                        <polyline points="22,6 12,13 2,6"></polyline>
-                    </svg>
-                </a>
-                <a href="https://wa.me/50939945794" target="_blank" class="contact-icon" title="WhatsApp">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-                    </svg>
-                </a>
-                <a href="tel:+50939945794" class="contact-icon" title="Téléphone">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                    </svg>
-                </a>
-            </div>
-        </div>
-
-        <div class="footer-section">
-            <h3>Réseaux sociaux</h3>
-            <div class="social-links">
-                <a href="https://www.facebook.com/L-one%20Triangle" class="social-icon" title="Facebook">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                    </svg>
-                </a>
-                <a href="https://www.instagram.com/l1triangle_store" class="social-icon" title="Instagram">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/>
-                    </svg>
-                </a>
-                <a href="https://twitter.com/l1triangle_store" class="social-icon" title="Twitter/X">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                    </svg>
-                </a>
-            </div>
-        </div>
-
-        <div class="footer-section">
-            <h3>Adresse</h3>
-            <p><a href="https://www.bing.com/ck/a?!&&p=9d50cb308e0e6c182174c70f130fd5aab29d0272bbc874ae53112ecd6634eda6JmltdHM9MTc2NTE1MjAwMA&ptn=3&ver=2&hsh=4&fclid=3c4bb4e7-8f9e-6953-1e1f-a2678eae681a&u=a1L21hcHM_Jm1lcGk9NTh-fkVtYmVkZGVkfkxhcmdlTWFwTGluayZ0eT0xOCZxPU1vcm5lJTIwSGVyY3VsZSUyQyUyMEQlQzMlQTlwYXJ0ZW1lbnQlMjBkZSUyMGwlMjdPdWVzdCUyQyUyMEhhaXRpJnZkcGlkPTg0NDM1NzAwMzQ2NTkyOTUyMzMmcHBvaXM9MTguNTIxMjAyMDg3NDAyMzQ0Xy03Mi4yODQ4NTEwNzQyMTg3NV9Nb3JuZSUyMEhlcmN1bGUlMkMlMjBEJUMzJUE5cGFydGVtZW50JTIwZGUlMjBsJTI3T3Vlc3QlMkMlMjBIYWl0aV9-JmNwPTE4LjUyMTIwMn4tNzIuMjg0ODUxJnY9MiZzVj0xJkZPUk09TUlSRQ" target="_blank" class="address-link">📍 Morne Hercule, Petion-Ville</a></p>
-            <p>Port-au-Prince, Haïti</p>
-            <p>🕐 Lun - Sam : 9h - 18h</p>
-        </div>
-    </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>L1-TRIANGLE — La nouvelle référence du gaming en Haïti</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/assets/site.webmanifest">
+    <meta name="application-name" content="L1-TRIANGLE" />
+    <meta property="og:site_name" content="L1-TRIANGLE" />
+  </head>
+  <body>
     
-    <div class="footer-bottom">
-        <p>© <span id="year">2025</span> L1triangle_store — Tous droits réservés.</p>
-    </div>
-</footer>
+    <!-- Header -->
+    <header class="main-header" id="home">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo-section">
+            <img src="IMG-20251117-WA0045(1).jpg" alt="L1-TRIANGLE" class="logo-img" />
+            <span class="logo-text">L1-<span class="logo-orange">TRIANGLE</span></span>
+          </div>
+          
+          <nav class="main-nav">
+            <a href="#home" class="nav-link active">Accueil</a>
+            <a href="#categories" class="nav-link">Catégories</a>
+            <a href="#temoignages" class="nav-link">Avis</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+            <a href="#contact" class="nav-link">Contact</a>
+          </nav>
 
-<!-- Configuration API -->
-<script src="config.js"></script>
-<!-- API Client ROBUSTE -->
-<script src="panier-api-v2.js"></script>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-</body>
+          <div class="header-right">
+            <div class="lang-selector">
+              <button class="lang-btn">FR</button>
+              <button class="lang-btn">EN</button>
+              <button class="lang-btn">ES</button>
+            </div>
+            <a class="icon-btn" href="admin.html" aria-label="Dashboard admin">🏢</a>
+            <button class="icon-btn cart-toggle" id="cart-toggle" aria-label="Panier">
+              🛒
+              <span class="cart-count" id="cart-count">0</span>
+            </button>
+            <a class="icon-btn" href="mailto:l1triangle.info@gmail.com" aria-label="Email">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </a>
+            <a class="icon-btn cta-whatsapp" href="https://wa.me/50939945794" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16.72 14.06c-.26-.13-1.53-.76-1.77-.85-.24-.09-.42-.13-.6.13-.18.26-.69.85-.85 1.03-.16.18-.31.2-.57.07-.26-.13-1.1-.4-2.1-1.27-.78-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.11-.11.26-.31.4-.47.13-.16.18-.27.26-.45.09-.18.04-.34-.02-.47-.06-.13-.6-1.43-.82-1.96-.22-.53-.44-.45-.6-.46-.16-.01-.34-.01-.52-.01-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.26 0 1.33.98 2.62 1.12 2.8.14.18 1.92 3 4.74 4.2.66.29 1.18.46 1.58.59.66.21 1.26.18 1.74.11.53-.08 1.62-.66 1.85-1.3.23-.64.23-1.19.16-1.3-.07-.11-.24-.18-.5-.31z" />
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8l1 3.7-3.8-1A8.5 8.5 0 1 1 21 11.5z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="hero-bg">
+        <video autoplay muted loop playsinline preload="metadata" class="hero-video">
+          <source src="Hailuo_Video__I want you to create a visual_448266720662994952 (1).mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">L1-TRIANGLE</h1>
+          <p class="hero-subtitle">La nouvelle référence du gaming en Haïti</p>
+          <div class="hero-actions">
+            <a class="btn-shop-now" href="#categories">Shop Now</a>
+            <a class="btn-secondary" href="https://wa.me/50939945794" target="_blank" rel="noreferrer">Commander sur WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+      <div class="container">
+        <h2 class="section-title">Nos catégories phares</h2>
+        <p class="section-subtitle">Découvrez notre sélection de produits tech et lifestyle pour gamers et passionnés</p>
+        
+        <div class="categories-grid">
+          <div class="category-card">
+            <div class="category-icon">🎮</div>
+            <h3 class="category-title">Manettes</h3>
+            <p class="category-desc">Manettes ergonomiques sans fil, autonomie longue durée, compatibles PC et consoles.</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon">🎧</div>
+            <h3 class="category-title">Accessoires</h3>
+            <p class="category-desc">Casques gaming, souris, tapis RGB et autres accessoires pour ton setup.</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon">🖥️</div>
+            <h3 class="category-title">Moniteurs</h3>
+            <p class="category-desc">Écrans 144Hz / 240Hz, design borderless, parfaits pour le gaming.</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon">🎧</div>
+            <h3 class="category-title">AirPods</h3>
+            <p class="category-desc">AirPods originaux et écouteurs sans fil avec ANC et excellente autonomie.</p>
+          </div>
+
+          <div class="category-card category-card-highlight">
+            <div class="category-icon">🔌</div>
+            <h3 class="category-title">Câbles & Chargeurs</h3>
+            <p class="category-desc">Câbles résistants et chargeurs rapides pour tous vos appareils.</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon">☁️</div>
+            <h3 class="category-title">Vape</h3>
+            <p class="category-desc">Kits vape, pods compacts et liquides variés pour tous les profils.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands-section" aria-label="Marques de confiance">
+      <div class="container">
+        <div class="brands-marquee">
+          <div class="brand-item">PLAYSTATION</div>
+          <div class="brand-item">XBOX</div>
+          <div class="brand-item">NINTENDO</div>
+          <div class="brand-item">RAZER</div>
+          <div class="brand-item">LOGITECH</div>
+          <div class="brand-item">APPLE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section" aria-label="Nos engagements">
+      <div class="container">
+        <div class="values-grid">
+          <div class="value-item">
+            <div class="value-icon">❤️</div>
+            <h3 class="value-title">100%</h3>
+            <p class="value-subtitle">PASSION GAMING</p>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🛡️</div>
+            <h3 class="value-title">Authentiques</h3>
+            <p class="value-subtitle">PRODUITS</p>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">⚡</div>
+            <h3 class="value-title">Rapide</h3>
+            <p class="value-subtitle">LIVRAISON</p>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🎧</div>
+            <h3 class="value-title">Réactif</h3>
+            <p class="value-subtitle">SUPPORT</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section" aria-label="Chiffres clés">
+      <div class="container stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">5000+</div>
+          <div class="stat-label">Commandes livrées</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">48h</div>
+          <div class="stat-label">Livraison moyenne</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">4.9★</div>
+          <div class="stat-label">Satisfaction clients</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">24/7</div>
+          <div class="stat-label">Support réactif</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section" aria-label="Filtrer les produits">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-left">
+            <button class="filter-icon-btn" type="button">⚙️</button>
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="accessoires">Accessoires</button>
+            <button class="filter-btn" type="button" data-filter="moniteurs">Moniteurs</button>
+            <button class="filter-btn" type="button" data-filter="kit-vape">Kit Vape</button>
+            <button class="filter-btn" type="button" data-filter="manettes">Manettes</button>
+            <button class="filter-btn" type="button" data-filter="consoles">Consoles</button>
+          </div>
+          <div class="filter-count">⚡ <span id="product-count">0</span> Products</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products Placeholder for API -->
+    <section class="products-section" id="produits" aria-label="Produits vedettes">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Bientôt connecté à l'API</p>
+            <h2 class="section-title">Produits vedettes</h2>
+            <p class="section-subtitle">Affichage dynamique dès l'ajout de l'API. En attendant, voici un aperçu.</p>
+          </div>
+          <a class="btn-secondary" href="https://wa.me/50939945794" target="_blank" rel="noreferrer">Parler au support</a>
+        </div>
+
+        <div id="products-grid" class="products-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="temoignages">
+      <div class="container">
+        <h2 class="section-title">Ce que disent nos gamers</h2>
+        
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text">"Enfin un vrai store gaming en Haïti ! Super service."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">M</div>
+              <span class="author-name">Marc A.</span>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text">"J'ai commandé ma manette et je l'ai reçue le jour même."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">S</div>
+              <span class="author-name">Sarah L.</span>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text">"Des prix honnêtes et une équipe qui s'y connaît vraiment."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">D</div>
+              <span class="author-name">David P.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section" aria-label="Processus simple">
+      <div class="container process-grid">
+        <div class="process-card">
+          <div class="process-step">1</div>
+          <h3 class="process-title">Choisis tes produits</h3>
+          <p class="process-desc">Sélectionne les catégories, discute avec nous pour confirmer la dispo.</p>
+        </div>
+        <div class="process-card">
+          <div class="process-step">2</div>
+          <h3 class="process-title">Commande en 1 message</h3>
+          <p class="process-desc">Envoie-nous la liste sur WhatsApp, on valide en quelques minutes.</p>
+        </div>
+        <div class="process-card">
+          <div class="process-step">3</div>
+          <h3 class="process-title">Livraison rapide</h3>
+          <p class="process-desc">Livraison locale 24-48h et paiement à la réception.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="contact">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon">🛡️</div>
+            <h3 class="feature-title">Qualité Garantie</h3>
+            <p class="feature-desc">Tous nos produits sont testés et approuvés pour le gaming.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🚚</div>
+            <h3 class="feature-title">Livraison Rapide</h3>
+            <p class="feature-desc">Expédition rapide partout en Haïti.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">💝</div>
+            <h3 class="feature-title">Service Client</h3>
+            <p class="feature-desc">Une équipe passionnée à votre écoute 7j/7.</p>
+          </div>
+        </div>
+        <div class="contact-cta">
+          <div>
+            <p class="eyebrow">Contact direct</p>
+            <h3 class="contact-title">Parlons de ton setup</h3>
+            <p class="contact-desc">WhatsApp, email ou appel. On te répond rapidement.</p>
+          </div>
+          <div class="cta-buttons">
+            <a class="btn-shop-now" href="https://wa.me/50939945794" target="_blank" rel="noreferrer">WhatsApp</a>
+            <a class="btn-secondary" href="mailto:l1triangle.info@gmail.com">Email</a>
+            <a class="btn-secondary" href="tel:+50939945794">Appeler</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <h2 class="section-title">Questions fréquentes</h2>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>Quels sont les délais de livraison ?</summary>
+            <p>La plupart des commandes sont livrées en 24-48h en local. Nous confirmons le créneau lors de la commande.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Paiement à la livraison ?</summary>
+            <p>Oui, paiement à la réception. Nous proposons aussi virement si tu préfères.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Comment suivre ma commande ?</summary>
+            <p>Nous envoyons un récap WhatsApp avec l'état de la commande et l'heure estimée.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Proposez-vous des garanties ?</summary>
+            <p>Oui, chaque produit est testé. Les conditions de garantie sont précisées avant l'achat.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-card">
+          <div class="newsletter-icon">✉️</div>
+          <h2 class="newsletter-title">Restez connecté</h2>
+          <p class="newsletter-subtitle">Inscrivez-vous pour recevoir nos offres exclusives, codes promo et nouveautés en avant-première.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Votre email..." class="newsletter-input" />
+            <button type="submit" class="newsletter-btn">S'inscrire ✈️</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Panier" aria-hidden="true">
+      <div class="cart-header">
+        <h3>Panier</h3>
+        <button class="cart-close" id="cart-close" aria-label="Fermer le panier">✕</button>
+      </div>
+      <div class="cart-body" id="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-total">Total: <span id="cart-total">0</span> HTG</div>
+        <a class="btn-secondary cart-checkout" href="https://wa.me/50939945794" target="_blank" rel="noreferrer">Commander sur WhatsApp</a>
+      </div>
+    </aside>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h3 class="footer-title">L1-TRIANGLE</h3>
+            <p class="footer-desc">The ultimate destination for pro gaming gear and accessories.</p>
+            <div class="social-links">
+              <a href="#" class="social-btn">f</a>
+              <a href="#" class="social-btn">T</a>
+              <a href="#" class="social-btn">📷</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Products</h4>
+            <ul class="footer-links">
+              <li><a href="#">Consoles</a></li>
+              <li><a href="#">Accessoires</a></li>
+              <li><a href="#">Games</a></li>
+              <li><a href="#">Featured Gear</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Customer Support</h4>
+            <ul class="footer-links">
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Shipping & Returns</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Contact</h4>
+            <ul class="footer-contact">
+              <li>📍 Morne Hercule, Petion-Ville, Port-au-Prince</li>
+              <li>📞 +509 39 94 57 94</li>
+              <li>✉️ l1triangle.info@gmail.com</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <button class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Remonter">↑</button>
+
+    <script src="js/lang.js"></script>
+    <script src="js/site.js"></script>
+  </body>
 </html>
